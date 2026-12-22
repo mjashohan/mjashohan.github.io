@@ -1,57 +1,55 @@
-import { Box, Container } from '@mui/material';
-import BackgroundEffect from './components/BackgroundEffect.jsx';
+import { useEffect } from 'react';
 import Navigation from './components/Navigation.jsx';
-import Sidebar from './components/Sidebar.jsx';
 import Hero from './components/Hero.jsx';
+import About from './components/About.jsx';
+import Specs from './components/Specs.jsx';
 import ExperienceSection from './components/ExperienceSection.jsx';
 import EducationSection from './components/EducationSection.jsx';
 import ProjectsSection from './components/ProjectsSection.jsx';
+import LabSection from './components/LabSection.jsx';
 import ActivitiesSection from './components/ActivitiesSection.jsx';
+import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import { useI18n } from './i18n/I18nProvider.jsx';
+
+// A small hello for the people who open DevTools on portfolios.
+let greeted = false;
+function useConsoleGreeting(email) {
+    useEffect(() => {
+        if (greeted) return;
+        greeted = true;
+        // eslint-disable-next-line no-console
+        console.log(
+            '%cMJA-01%c  You opened DevTools on a portfolio. We would get along.\nSource: https://github.com/mjashohan · Say hi: ' +
+                email,
+            'background:#ff5b1f;color:#1a1815;padding:2px 6px;border-radius:3px;font-weight:600',
+            'color:inherit',
+        );
+    }, [email]);
+}
 
 export default function App() {
+    const { t, content } = useI18n();
+    useConsoleGreeting(content.personal.email);
+
     return (
-        <Box sx={{ position: 'relative', minHeight: '100vh' }}>
-            <BackgroundEffect />
-
-            <Box sx={{ position: 'relative', zIndex: 2 }}>
-                <Navigation />
-
-                <Container
-                    maxWidth="xl"
-                    sx={{
-                        px: { xs: 1.5, sm: 2.5, md: 3, lg: 4 },
-                        // Top padding must clear the fixed AppBar (56 / 64 / 72 px),
-                        // plus iOS safe-area, plus breathing room before content.
-                        pt: {
-                            xs: 'calc(56px + env(safe-area-inset-top) + 24px)',
-                            sm: 'calc(64px + env(safe-area-inset-top) + 28px)',
-                            md: 'calc(72px + env(safe-area-inset-top) + 32px)',
-                        },
-                        pb: { xs: 3, sm: 4, md: 5 },
-                    }}
-                >
-                    <Box
-                        sx={{
-                            display: 'flex',
-                            gap: { xs: 2.5, md: 3, lg: 4 },
-                            flexDirection: { xs: 'column', lg: 'row' },
-                            alignItems: 'flex-start',
-                        }}
-                    >
-                        <Sidebar />
-
-                        <Box component="main" sx={{ flex: 1, minWidth: 0, width: '100%' }}>
-                            <Hero />
-                            <ExperienceSection />
-                            <EducationSection />
-                            <ProjectsSection />
-                            <ActivitiesSection />
-                            <Footer />
-                        </Box>
-                    </Box>
-                </Container>
-            </Box>
-        </Box>
+        <>
+            <a className="skip-link" href="#main">
+                {t.skip}
+            </a>
+            <Navigation />
+            <main id="main">
+                <Hero />
+                <About />
+                <Specs />
+                <ExperienceSection />
+                <EducationSection />
+                <ProjectsSection />
+                <LabSection />
+                <ActivitiesSection />
+                <Contact />
+            </main>
+            <Footer />
+        </>
     );
 }

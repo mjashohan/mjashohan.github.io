@@ -1,40 +1,27 @@
-import { Box, Typography } from '@mui/material';
-import { motion } from 'framer-motion';
-
-export default function SectionHeader({ tag, title, subtitle }) {
+// Section heading in datasheet style: a part-number/§ code on the left,
+// title and a short (usually sarcastic) subtitle on the right.
+export default function SectionHeader({ id, index, title, subtitle }) {
     return (
-        <Box sx={{ mb: { xs: 3, sm: 4, md: 5 } }}>
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.5 }}
-            >
-                <span className="section-tag">{tag}</span>
-                <Typography
-                    variant="h2"
-                    sx={{
-                        fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.6rem', lg: '3rem' },
-                        mt: 1,
-                        mb: subtitle ? 1.5 : 0,
-                        wordBreak: 'break-word',
-                    }}
-                >
-                    {title}
-                </Typography>
-                {subtitle && (
-                    <Typography
-                        variant="body1"
-                        sx={{
-                            color: 'text.secondary',
-                            maxWidth: 600,
-                            fontSize: { xs: '0.95rem', md: '1rem' },
-                        }}
-                    >
-                        {subtitle}
-                    </Typography>
-                )}
-            </motion.div>
-        </Box>
+        <header className="section-head">
+            <div className="section-code" aria-hidden="true">
+                MJA-01 / <b>§{index}</b>
+            </div>
+            <div>
+                <h2 id={`${id}-title`}>{title}</h2>
+                {subtitle && <p>{subtitle}</p>}
+            </div>
+        </header>
+    );
+}
+
+// Shared wrapper so every section gets the same id, spacing and labelling.
+export function Section({ id, index, title, subtitle, children }) {
+    return (
+        <section id={id} className="section" aria-labelledby={`${id}-title`}>
+            <div className="page">
+                <SectionHeader id={id} index={index} title={title} subtitle={subtitle} />
+                {children}
+            </div>
+        </section>
     );
 }

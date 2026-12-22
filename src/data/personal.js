@@ -6,7 +6,6 @@ export const personal = {
   tagline: ['I build webapps and softwares.', 'Java · Liferay · Spring Boot · React'],
   location: 'Essen, Germany',
   email: 'me@mjashohan.com',
-  phone: '+49 1522 8363090',
   github: 'https://github.com/mjashohan',
   githubUser: 'mjashohan',
   linkedin: 'https://www.linkedin.com/in/mjashohan1/',

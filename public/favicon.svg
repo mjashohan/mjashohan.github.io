@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#64ffda"/>
-      <stop offset="100%" stop-color="#0bb392"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#0a0e17"/>
-  <text x="32" y="44" font-family="JetBrains Mono, monospace" font-weight="700" font-size="34" text-anchor="middle" fill="url(#g)">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Shebang mark: an orange #! on an ink tile, drawn as paths so it never depends on fonts. -->
+  <rect width="32" height="32" rx="7" fill="#1a1815"/>
+  <g stroke="#ff5b1f" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M11.2 8 9.4 24M16.6 8 14.8 24M6.6 13.2h12.2M5.8 18.8h12.2"/>
+    <path d="M24 8v10.6" stroke-width="2.8"/>
+  </g>
+  <circle cx="24" cy="23.4" r="1.7" fill="#ff5b1f"/>
 </svg>

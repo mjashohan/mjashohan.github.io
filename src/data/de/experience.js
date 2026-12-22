@@ -12,6 +12,7 @@ const translations = [
       'Full-Stack-Webentwicklung mit Portlets, OSGi-Modulen und Themes.',
       'Implementierung und Optimierung der Suchmaschine für Portalanwendungen.',
     ],
+    quip: 'Liferay von „Vintage“ auf „aktuell“ gehoben. Dabei kamen keine Portlets zu Schaden.',
   },
   {
     role: 'Werkstudent',
@@ -21,6 +22,7 @@ const translations = [
       'Full-Stack-Entwicklung an Liferay-basierten Webanwendungen.',
       'Praktische Java-EE-Arbeit in einem professionellen Beratungsumfeld.',
     ],
+    quip: 'Gelernt, dass Enterprise-Java zu etwa 40 % aus Code und zu 60 % aus XML besteht.',
   },
   {
     role: 'Studentische Hilfskraft',
@@ -31,6 +33,7 @@ const translations = [
       'Die Seite für Nutzerinnen und Nutzer mit unterschiedlichen Fähigkeiten zugänglicher gemacht.',
       'Erweiterung der Backend-Funktionalität mit PHP.',
     ],
+    quip: 'Die Website für alle nutzbar gemacht, inklusive Screenreadern und Professoren.',
   },
 ];
 

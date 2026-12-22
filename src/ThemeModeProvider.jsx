@@ -1,9 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { CssBaseline, ThemeProvider } from '@mui/material';
-import { createAppTheme } from './theme.js';
 
 const STORAGE_KEY = 'theme-mode';
-const THEME_COLORS = { dark: '#0a0e17', light: '#f4f7fb' };
+// Must match --bg in src/styles/global.css and the inline script in index.html.
+export const THEME_COLORS = { dark: '#141312', light: '#f4efe6' };
 const LIGHT_QUERY = '(prefers-color-scheme: light)';
 
 const ThemeModeContext = createContext(null);
@@ -19,8 +18,7 @@ const readSavedMode = () => {
   }
 };
 
-const systemMode = () =>
-  window.matchMedia?.(LIGHT_QUERY).matches ? 'light' : 'dark';
+const systemMode = () => (window.matchMedia?.(LIGHT_QUERY).matches ? 'light' : 'dark');
 
 export function ThemeModeProvider({ children }) {
   const [mode, setMode] = useState(() => readSavedMode() ?? systemMode());
@@ -38,9 +36,7 @@ export function ThemeModeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', mode);
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', THEME_COLORS[mode]);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[mode]);
   }, [mode]);
 
   const toggle = useCallback(() => {
@@ -55,17 +51,9 @@ export function ThemeModeProvider({ children }) {
     });
   }, []);
 
-  const theme = useMemo(() => createAppTheme(mode), [mode]);
   const value = useMemo(() => ({ mode, toggle }), [mode, toggle]);
 
-  return (
-    <ThemeModeContext.Provider value={value}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        {children}
-      </ThemeProvider>
-    </ThemeModeContext.Provider>
-  );
+  return <ThemeModeContext.Provider value={value}>{children}</ThemeModeContext.Provider>;
 }
 
 export function useThemeMode() {

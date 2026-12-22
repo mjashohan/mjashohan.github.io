@@ -1,17 +1,16 @@
 # Shohan · Portfolio
 
-A creative, dark-mode portfolio for **Md Jahan Ali Shohan** — Software Engineer.
-Built with **React + Vite + Material UI + Framer Motion**.
+Portfolio for **Md Jahan Ali Shohan**, Software Engineer, written as if he were an electronic component.
+Built with **React + Vite**, plain CSS and `react-icons`. No UI framework.
 
 ## ✨ Features
 
-- **Live GitHub sync** — public repos pulled from the GitHub API in real time, sorted by most recently updated, with a manual *Sync* button.
-- **IDE-inspired dark theme** — mint-cyan accents, distinctive typography (Bricolage Grotesque + Manrope + JetBrains Mono), animated grid background, glowing orbs.
-- **Smooth section nav** — sticky top nav with active-section highlighting and animated underline.
-- **Animated hero** — typewriter effect that cycles through your taglines.
-- **Sticky sidebar** — your photo, contact info, skills (with proficiency dots), and language bars stay in view on desktop.
-- **Timeline experience cards**, **education cards** with animated focus chips, **carousel of GitHub repos**, and a dedicated **Thesis & Research** section.
-- **Fully responsive** — collapses cleanly to a single column on mobile.
+- **Datasheet design**: warm paper and ink, one signal-orange accent, in light and dark mode (follows the OS until toggled).
+- **Hero terminal**: a working mini shell that "boots" `Shohan.java` like a Spring Boot app on load (ASCII banner and live-timestamped logs). `cat Shohan.java` / `application.yml` / `README.md` print syntax-highlighted source (`src/data/terminalFiles.js`). Also `neofetch`, `skills`, `git log`, `contact`, `open <section>`, `theme`, `lang de`, plus hidden extras. Output streams line by line, Ctrl+C interrupts, commands in the output are clickable, ↑/↓ history and Tab completion work, and there are tap-to-run shortcuts for phones. The older chip-datasheet hero is still in `Datasheet.jsx`.
+- **Datasheet vocabulary throughout**: Specifications (skills), Revision history (jobs), Qualification (education), Application notes (GitHub repos), Reference designs (thesis work), Evaluation kits (the tutorials in `public/`), Ordering information (contact).
+- **Live GitHub sync**: public repos from the GitHub API, plus a build-time snapshot of private ones.
+- **English and German**: `/` and `/de`, with every joke translated.
+- **Easter egg**: open DevTools.
 
 ## 🚀 Getting started
 
@@ -32,9 +31,7 @@ npm run preview
 
 ## 📸 Adding your avatar
 
-Drop a square photo (recommended **400×400 or larger**) into the `public/` folder and name it `avatar.jpg`. It will appear in the sidebar automatically.
-
-If you skip this step the sidebar shows your initial `S` as a fallback — it still looks good.
+Drop a square photo (recommended **400×400 or larger**) into the `public/` folder and name it `avatar.jpg`. Point `avatar` in `src/data/personal.js` at it.
 
 ## ✏️ Editing your content
 
@@ -47,7 +44,8 @@ All copy lives in plain JS files under `src/data/` so you don't have to touch co
 | `education.js` | Education cards |
 | `thesisProjects.js` | Thesis / research project writeups |
 | `activities.js` | Extra-curricular activities |
-| `skills.js` | Sidebar skill bars (5-dot proficiency) |
+| `skills.js` | Specifications table (1–5 rating; the joke labels live in `src/i18n/ui.js`) |
+| `src/i18n/ui.js` | All UI copy and humour, English and German |
 
 The **homepage about-me** placeholder is in `src/data/personal.js` under the `about` field — search for the `TODO` comment and write your version when you're ready.
 

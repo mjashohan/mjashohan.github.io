@@ -11,6 +11,8 @@ export const experience = [
       'Implement and tune the search engine for portal applications.',
     ],
     tech: ['Java', 'Liferay', 'OSGi', 'FreeMarker', 'Maven', 'React'],
+    // Light-hearted one-liner shown as a "change note" under the job.
+    quip: 'Upgraded Liferay from “vintage” to “current”. No portlets were harmed in the process.',
   },
   {
     company: 'Ancud IT-Beratung',
@@ -22,6 +24,7 @@ export const experience = [
       'Hands-on Java EE work in a professional consulting environment.',
     ],
     tech: ['Java EE', 'Liferay', 'JSP', 'JavaScript'],
+    quip: 'Learned that enterprise Java is roughly 40% code and 60% XML.',
   },
   {
     company: 'TU Chemnitz',
@@ -34,5 +37,6 @@ export const experience = [
       'Used PHP to extend backend functionality.',
     ],
     tech: ['HTML5', 'PHP', 'CSS', 'Accessibility'],
+    quip: 'Made the website usable for everyone, including screen readers and professors.',
   },
 ];
